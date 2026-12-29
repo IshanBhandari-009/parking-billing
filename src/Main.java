@@ -52,19 +52,32 @@ class Main
             System.out.println("Enter the width of your vehicle");
             double wd=sc.nextDouble();
             System.out.println("Enter the number of hours vehicle parked");
-            int hours=sc.nextInt();
+            int hours;
+            while(true)
+            {
+                hours=sc.nextInt();
+                if(hours<=0)
+                {
+                    System.out.println("enter valid hours");
+                }
+                else
+                {
+                    break;
+                }
+            }
             if(len<=0||ht<=0||wd<=0)
             {
             System.out.println("enter valid dimensions");
             continue;
             }
-            for(int i=(charges-1);i>=0;i++)
+            for(int i=(charges-1);i>=0;i--)
             {
                 if(len>=length[i]||ht>=height[i]||wd>=width[i])
                 {
                     System.out.println("amount to be paid - "+(hours*charge[i]));
+                    break;
                     }
-                    else
+                    else if(i==0)
                     {
                         System.out.println("amount to be paid - "+(hours*charge[0]));
                     }
